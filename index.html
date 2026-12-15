@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you from the mountain</title>
+<meta name="claude:search" content="Generator zabawnych dosłownych tłumaczeń polskich zwrotów na angielski (ponglish), np. Thank you from the mountain = Dziękuję z góry. Losujesz zwrot na dużej karcie i odwracasz ją, żeby zobaczyć oryginał, a poniżej przeglądasz cały katalog kart odwracanych po najechaniu kursorem, z filtrami kategorii i wyszukiwarką. Czerwono-biało-żółta, animowana strona w stylu fiszek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0c);--ink:light-dark(#1a1214,#f6eeee);--soft:light-dark(#6b5a5d,#bba9ac);--red:light-dark(#d4213d,#b3142e);--yel:#ffcf33;--card:light-dark(#ffffff,#22161a);--line:light-dark(#eadfe1,#3a2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.05;font-weight:900}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,.c:focus-visible,.big:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:56px 16px 72px;position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.01em}
+.hero p{font-size:17px;max-width:30em;opacity:.92;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.b{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer;transition:transform .15s,background .2s}
+.b:hover{transform:translateY(-2px)}
+.b.y{background:var(--yel);border-color:var(--yel);color:#1a1214}
+.b:active{transform:scale(.96)}
+.meta{font-size:14px;opacity:.85;margin-top:16px}
+.stage{perspective:1400px}
+.tilt{transform:rotate(-2.5deg);transition:transform .4s}
+.tilt.jig{animation:jig .12s linear infinite}
+@keyframes jig{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-4px)}}
+.big{position:relative;height:clamp(260px,32vw,360px);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.9,.25,1.15);cursor:pointer;border-radius:22px}
+.big.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 60px rgba(60,0,10,.35)}
+.face.f{background:#fff;color:#1a1214}
+.face.k{background:var(--yel);color:#1a1214;transform:rotateY(180deg)}
+.lbl{position:absolute;top:22px;left:32px;font-size:13px;font-weight:700;color:#d4213d}
+.face.k .lbl{color:#1a1214;opacity:.7}
+.hint{position:absolute;bottom:20px;left:32px;right:32px;font-size:13px;color:#8a7a7d}
+.face.k .hint{color:#1a1214;opacity:.7}
+.txt{font-size:clamp(26px,3.4vw,42px);font-weight:900;line-height:1.1}
+.txt.blur{filter:blur(2px);opacity:.6}
+.txt.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.note{font-size:15px;margin-top:10px;font-weight:500}
+.deco{position:absolute;font-weight:900;color:#fff;opacity:.07;font-size:clamp(120px,22vw,300px);line-height:.8;right:-2%;bottom:-6%;pointer-events:none;user-select:none;white-space:nowrap}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);gap:36px}.hero{padding-top:40px}}
+</style>
+<header class="hero">
+  <div class="deco" aria-hidden="true">PL⇄EN</div>
+  <div class="in">
+    <div>
+      <h1>Thank you from the mountain</h1>
+      <p>Dziękuję z góry. Polskie zwroty przetłumaczone na angielski słowo w słowo. Wylosuj jeden i odwróć kartę, żeby zobaczyć oryginał.</p>
+      <div class="btns">
+        <button class="b y" id="draw">Losuj zwrot</button>
+        <button class="b" id="turn">Odwróć kartę</button>
+      </div>
+      <div class="meta" id="meta">Spacja losuje, Enter odwraca</div>
+    </div>
+    <div class="stage">
+      <div class="tilt" id="tilt">
+        <div class="big" id="big" tabindex="0" role="button" aria-label="Karta, kliknij aby odwrócić">
+          <div class="face f"><span class="lbl" id="bl1">Ponglish</span><div class="txt" id="bt1">Thank you from the mountain</div><span class="hint">Kliknij kartę, żeby zobaczyć po polsku</span></div>
+          <div class="face k"><span class="lbl" id="bl2">Po polsku</span><div><div class="txt" id="bt2">Dziękuję z góry</div><div class="note" id="bn"></div></div><span class="hint">Kliknij, żeby wrócić</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tick{background:var(--yel);color:#1a1214;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:700;font-size:17px}
+.tick div{display:inline-block;animation:mv 80s linear infinite;padding-left:0}
+.tick span{margin:0 18px}
+.tick span::after{content:"✱";margin-left:36px;color:#d4213d}
+@keyframes mv{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.cat{max-width:1240px;margin:auto;padding:56px 16px 40px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.cat h2{font-size:clamp(32px,4vw,46px)}
+.cnt{color:var(--soft);font-size:15px;margin-top:6px}
+.srch{width:min(100%,320px);height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 20px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.c{perspective:900px;height:180px;cursor:pointer;animation:in .5s both;border-radius:16px}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.c .i{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.25,1.1)}
+@media(hover:hover){.c:hover .i{transform:rotateY(180deg)}}
+.c.on .i{transform:rotateY(180deg)}
+.s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.s.f{background:var(--card);border:2px solid var(--line)}
+.s.k{background:var(--red);color:#fff;transform:rotateY(180deg)}
+.s em{position:absolute;top:14px;left:20px;font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.s.k em{color:#fff;opacity:.75}
+.s b{font-size:20px;line-height:1.2;font-weight:700}
+.s i{font-style:normal;font-size:14px;margin-top:6px;opacity:.9}
+.empty{color:var(--soft);padding:30px 0}
+footer{max-width:1240px;margin:auto;padding:24px 16px 48px;color:var(--soft);font-size:14px;border-top:2px solid var(--line)}
+</style>
+<main class="cat">
+  <div class="top">
+    <div><h2>Cały katalog</h2><div class="cnt" id="cnt"></div></div>
+    <input class="srch" id="q" type="search" placeholder="Szukaj po polsku lub angielsku" aria-label="Szukaj">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Najedź na kartę (albo stuknij na telefonie), żeby zobaczyć polski oryginał. Losowanie bierze zwroty z kategorii wybranej w katalogu.</footer>
+
+<script>
+{
+const C={k:'Klasyki',s:'Słowa',i:'Idiomy',j:'Jedzenie',m:'Miasta'};
+const raw={
+k:`Thank you from the mountain|Dziękuję z góry
+We talk without small garden|Porozmawiamy bez ogródek
+Don't boat yourself|Nie łudź się
+Time is swimming fast|Czas płynie szybko
+I feel train|Czuję pociąg
+I tower you|Wierzę ci
+Animal to someone|Zwierzyć się
+Last days flying|Ostatnie dni lata
+Rail on you|Kolej na ciebie
+Room with you|Pokój z wami
+I have no exit|Nie mam wyjścia
+Behind-eyes student|Student zaoczny
+Village killed by desks|Wioska zabita dechami
+2000 zł is not walking with infantry|2000 zł nie chodzi piechotą
+Yes cannons slow market|Tak działa wolny rynek
+Something is no yes|Coś jest nie tak
+Sometimes is not yes|Czasem jest nie tak
+Fruit of together work|Owoc współpracy
+Speech of course of someone|Oczywiście mowa o kimś
+Goes cancer no because cancer (if it bites, will be sign)|Idzie rak, nieborak (jak ugryzie, będzie znak)
+I don't have a green concept|Nie mam zielonego pojęcia
+Don't make a village|Nie rób wiochy
+I don't give advice anymore|Nie daję już rady
+I want room on all world|Chcę pokoju na całym świecie
+True friends are met in poor|Prawdziwych przyjaciół poznaje się w biedzie
+Bear with me|Niedźwiedź ze mną
+Husband of state|Mąż stanu
+I am learning on my own hand|Uczę się na własną rękę
+It's visible like on a hand|To widać jak na dłoni
+Head like a shop|Łeb jak sklep
+Brain tire fire|Zapalenie opon mózgowych
+To throw an eye on something|Rzucić okiem na coś
+I'm rolling out|Rozwijam się
+Upper breathing roads fire|Zapalenie górnych dróg oddechowych
+Count on someone|Liczyć na kogoś
+Page of conflict|Strona konfliktu
+Preservative|Prezerwatywa
+Polish kitchen|Polska kuchnia
+Local|Lokal
+Without images|Bez obrazy
+In between of others|Między innymi
+By own road|Swoją drogą
+Don't replant|Nie przesadzaj
+Elephant someone|Osłaniać kogoś
+And yes bad and yes not good|I tak źle, i tak niedobrze
+Smart Pole after damage|Mądry Polak po szkodzie
+To soap someone's eyes|Mydlić komuś oczy
+To fly in the balls|Lecieć w kulki
+To be bricked|Być zamurowanym
+What balls!|Ale jaja!
+Are you making yourself eggs?|Robisz sobie jaja?
+Oh, a chicken|O kurczę
+Beer from a stick|Piwo z kija
+To turn back someone's guitar|Zawracać komuś gitarę
+From this side…|Z tej strony…
+Give me saint peace|Daj mi święty spokój
+To poison someone's ass|Truć komuś dupę
+Testicle of the Earth|Jądro Ziemi
+Don't pepper stupidities|Nie pieprz głupot
+Fly out a candle|Zdmuchnąć świeczkę
+Short ball|Krótka piłka
+Kick the calendar|Kopnąć w kalendarz
+Eyespissing|Oczyszczanie
+Downloading the blood|Pobieranie krwi
+Thinking about blue almonds|Myśleć o niebieskich migdałach
+To bread somebody|Pochlebiać komuś
+Elite ball knowledge|Elitarna piłka wiedza`,
+s:`Everything plays|Wszystko gra
+There's no whip|Nie ma bata
+Without putty|Bez kitu
+Without eggs|Bez jaj
+After the birds|Po ptakach
+Kick of years!|Kopę lat!
+Damage!|Szkoda!
+Bright!|Jasne!
+On bank|Na bank
+Fall down!|Spadaj!
+I'm falling|Spadam
+I got a fall after grandma|Dostałem spadek po babci
+I'll fall in to you tomorrow|Wpadnę do ciebie jutro
+I hang you 50 zł|Wiszę ci 50 zł
+It hangs to me|Wisi mi to
+It doesn't lie to me|Nie leży mi to
+Does it pass to you?|Pasuje ci?
+Your castle is open|Masz rozpięty zamek
+Give me the pilot|Daj pilota
+Embrace yourself!|Ogarnij się!
+I don't embrace|Nie ogarniam
+Don't darken!|Nie ściemniaj!
+Don't flood!|Nie zalewaj!
+I'm spinning you!|Ja cię kręcę!
+What a cinema!|Ale kino!
+Burn six|Pal sześć
+Everything one|Wszystko jedno
+I poured the exam|Oblałem egzamin
+We have to pour it|Trzeba to oblać
+Downloading on the exam|Ściąganie na egzaminie
+Forging for the exam|Kucie do egzaminu
+Rip someone out at a party|Wyrwać kogoś na imprezie
+Jump out for a beer|Wyskoczyć na piwo`,
+i:`To feel mint to someone|Czuć miętę do kogoś
+To give a body|Dać ciała
+To give carbon monoxide|Dać czadu
+To give a leg|Dać nogę
+To give into the paw|Dać w łapę
+To catch a rubber|Złapać gumę
+To throw meat|Rzucać mięsem
+To pour water|Lać wodę
+To beat foam|Bić pianę
+To beat bumblebees|Zbijać bąki
+To spin ice creams|Kręcić lody
+To have a cat|Mieć kota
+To have a snake in the pocket|Mieć węża w kieszeni
+To kiss the door handle|Pocałować klamkę
+Coffee on the bench|Kawa na ławę
+To take legs behind the belt|Wziąć nogi za pas
+To take water into the mouth|Nabrać wody w usta
+To go for reason to the head|Iść po rozum do głowy
+To get out of yourself and stand next to yourself|Wyjść z siebie i stanąć obok
+To make someone into a horse|Zrobić kogoś w konia
+To let someone into the raspberries|Wpuścić kogoś w maliny
+Pears on a willow|Gruszki na wierzbie
+To suck it out of your finger|Wyssać coś z palca
+To wrap in cotton|Owijać w bawełnę
+To make a pitchfork out of a needle|Robić z igły widły
+An elephant stepped on his ear|Słoń mu na ucho nadepnął
+Uneven under the ceiling|Mieć nierówno pod sufitem
+Here the dog is buried|Tu jest pies pogrzebany
+Not even a dog with a limping leg came|Nie przyszedł pies z kulawą nogą
+Weather under the dog|Pogoda pod psem
+Not for the dog the sausage|Nie dla psa kiełbasa
+As much as a cat cried|Jak kot napłakał
+First cats over the fences|Pierwsze koty za płoty
+Neither dog nor otter|Ni pies, ni wydra
+Neither in five nor in nine|Ni w pięć, ni w dziewięć
+Where the devil says good night|Gdzie diabeł mówi dobranoc
+Eyes like five zlotys|Oczy jak pięć złotych
+Healthy as a fish|Zdrowy jak ryba
+Staring like a magpie at a bone|Gapić się jak sroka w gnat
+The scythe hit a stone|Trafiła kosa na kamień
+The goat came to the cart|Przyszła koza do woza
+The wolf full and the sheep whole|I wilk syty, i owca cała
+Journalist duck|Kaczka dziennikarska
+Hold thumbs!|Trzymam kciuki!
+On the eye|Na oko
+Like on butter|Jak po maśle
+Roll with butter|Bułka z masłem
+Quiet water tears the banks|Cicha woda brzegi rwie
+To drill a hole in someone's belly|Wiercić komuś dziurę w brzuchu
+Hands are falling down|Ręce opadają
+To throw off the tail|Odwalić kitę
+There is no lightly|Nie ma lekko
+To turn into hearing|Zamienić się w słuch
+To take it on the cage|Wziąć na klatę`,
+j:`Denmark from chicken|Dania z kurczaka
+Little pigeons|Gołąbki
+Little hooves|Kopytka
+Lazy ones|Leniwe
+Misery|Mizeria
+Soup nothing|Zupa nic
+Bird's milk|Ptasie mleczko
+Little cows|Krówki
+Lord's skin|Pańska skórka
+Flower buds|Pączki
+Little legs in jelly|Nóżki w galarecie
+Fish after Greek|Ryba po grecku
+Beans after Breton|Fasolka po bretońsku`,
+m:`Go Turtle Big Poland|Gorzów Wielkopolski
+Often Hides|Częstochowa
+Buried|Zakopane
+Boat City|Łódź
+Big Ball|Piła
+Green Mountain|Zielona Góra
+White Slope|Białystok
+Deer Mountain|Jelenia Góra
+Wheel Shore|Kołobrzeg
+Little Teeth|Ząbki
+Get to Know|Poznań
+Dry Forest|Suchy Las
+Little Crows|Wronki
+Tawny Owl Town|Puszczykowo
+New Salt|Nowa Sól
+Sharp Island Big Poland|Ostrów Wielkopolski`};
+const all=[];
+for(const k in raw)for(const l of raw[k].split('\n')){const a=l.split('|');
+  all.push({c:k,e:a[0],p:a[1],n:''});}
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+let cat='all',q='',last=-1,drawn=0,busy=false;
+
+const pool=()=>all.filter(x=>cat==='all'||x.c===cat);
+function chips(){
+  const n=k=>k==='all'?all.length:all.filter(x=>x.c===k).length;
+  $('chips').innerHTML=['all',...Object.keys(C)].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${k==='all'?'Wszystkie':C[k]}<small>${n(k)}</small></button>`).join('');
+}
+function grid(){
+  const t=q.toLowerCase();
+  const list=pool().filter(x=>!t||(x.e+' '+x.p+' '+x.n).toLowerCase().includes(t));
+  $('cnt').textContent=list.length+' kart · najedź, żeby odwrócić';
+  $('grid').innerHTML=list.length?list.map((x,i)=>`<div class="c" tabindex="0" style="animation-delay:${Math.min(i,30)*22}ms"><div class="i"><div class="s f"><em>${C[x.c]}</em><b>${esc(x.e)}</b></div><div class="s k"><em>po polsku</em><b>${esc(x.p)}</b>${x.n?`<i>${esc(x.n)}</i>`:''}</div></div></div>`).join(''):'<div class="empty">Nic nie znaleziono. Spróbuj innego słowa.</div>';
+}
+function show(x){
+  $('bl1').textContent=C[x.c];$('bt1').textContent=x.e;$('bt2').textContent=x.p;$('bn').textContent=x.n;
+}
+function draw(){
+  if(busy)return;const p=pool();if(!p.length)return;busy=true;
+  const big=$('big'),t1=$('bt1'),tilt=$('tilt');
+  const go=()=>{
+    tilt.classList.add('jig');t1.classList.add('blur');
+    let f=0;const N=14;
+    const step=()=>{
+      t1.textContent=p[Math.floor(Math.random()*p.length)].e;
+      if(++f<N)setTimeout(step,40+f*f*1.6);
+      else{
+        let i;do{i=Math.floor(Math.random()*p.length)}while(p.length>1&&p[i]===all[last]);
+        last=all.indexOf(p[i]);show(p[i]);
+        tilt.classList.remove('jig');t1.classList.remove('blur');
+        t1.classList.remove('pop');void t1.offsetWidth;t1.classList.add('pop');
+        drawn++;$('meta').textContent='Wylosowano: '+drawn+' · spacja losuje, Enter odwraca';busy=false;
+      }};
+    step();
+  };
+  if(big.classList.contains('flip')){big.classList.remove('flip');setTimeout(go,450)}else go();
+}
+const flip=()=>$('big').classList.toggle('flip');
+$('draw').onclick=draw;$('turn').onclick=flip;$('big').onclick=flip;
+$('big').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,button,.c'))return;
+  if(e.code==='Space'){e.preventDefault();draw()}else if(e.key==='Enter')flip();
+});
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;chips();grid()};
+$('q').oninput=e=>{q=e.target.value;grid()};
+$('grid').onclick=e=>{const c=e.target.closest('.c');if(c)c.classList.toggle('on')};
+$('grid').onkeydown=e=>{const c=e.target.closest('.c');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('on')}};
+const tk=all.sort(()=>Math.random()-.5).slice(0,24).map(x=>`<span>${esc(x.e)}</span>`).join('');
+$('tick').innerHTML=tk+tk;
+chips();grid();
+}
+</script>
+</body>
+</html>
